@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.library.mapper.AnnouncementMapper">
+
+    <!-- 创建公告 -->
+    <insert id="insert" parameterType="com.library.entity.Announcement">
+        INSERT INTO announcements (owner_id, title, content, create_time)
+        VALUES (#{ownerId}, #{title}, #{content}, #{createTime})
+    </insert>
+
+    <!-- 获取所有公告（按创建时间倒序） -->
+    <select id="findAllOrderByCreateTimeDesc" resultType="com.library.dto.request.Annoucement.AnnouncementDetail">
+        SELECT * FROM announcements
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 检查用户是否存在 -->
+    <select id="checkUserExists" resultType="boolean">
+        SELECT COUNT(1) > 0
+        FROM users
+        WHERE uuid = #{userId}
+    </select>
+
+</mapper>

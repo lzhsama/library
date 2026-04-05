@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.library.mapper.ReportMapper">
+
+    <insert id="insert" parameterType="com.library.entity.Report" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO reports (reporter_id, reported_id, seat_id, room_id, description, create_time, status)
+        VALUES (#{reporterId}, #{reportedId}, #{seatId}, #{roomId}, #{description}, #{createTime}, #{status})
+    </insert>
+
+    <select id="selectById" resultType="com.library.entity.Report">
+        SELECT * FROM reports WHERE id = #{reportId}
+    </select>
+
+    <select id="selectAll" resultType="com.library.entity.Report">
+        SELECT * FROM reports
+    </select>
+
+    <select id="selectByReporterId" resultType="com.library.entity.Report">
+        SELECT * FROM reports WHERE reporter_id = #{reporterId}
+    </select>
+
+    <select id="selectByReportedId" resultType="com.library.entity.Report">
+        SELECT * FROM reports WHERE reported_id = #{reportedId}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE reports SET status = #{status} WHERE id = #{reportId}
+    </update>
+
+    <select id="countByReportedIdAndTime" resultType="int">
+        SELECT COUNT(*) FROM reports
+        WHERE reported_id = #{reportedId}
+        AND create_time >= #{startTime}
+    </select>
+
+</mapper>
+
+

@@ -1,0 +1,13 @@
+# 忽略 IDEA 的配置
+.idea/
+*.iml
+out/
+
+# 忽略 VS Code 的配置
+.vscode/
+
+# 忽略前端依赖
+node_modules/
+
+# 忽略后端编译结果
+target/

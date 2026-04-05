@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.library.mapper.ImageMapper">
+    <!--添加image-->
+    <update id="UploadImage"></update>
+
+    <!-- 根据ID查询图片 -->
+    <select id="findById"  parameterType="java.lang.Integer">
+        SELECT
+        FROM images
+        WHERE id = #{id,jdbcType=INTEGER}
+    </select>
+
+    <!-- 根据URL查询图片 -->
+    <select id="findByUrl"  parameterType="java.lang.String" resultType="com.library.entity.Image">
+        SELECT *  FROM images
+        WHERE url = #{url,jdbcType=VARCHAR}
+    </select>
+
+    <!-- 根据ID删除图片 -->
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM images
+        WHERE id = #{id,jdbcType=INTEGER}
+    </delete>
+
+    <!-- 根据URL删除图片 -->
+    <delete id="deleteByUrl" parameterType="java.lang.String">
+        DELETE FROM images
+        WHERE url = #{url,jdbcType=VARCHAR}
+    </delete>
+
+    <!-- 插入新图片 -->
+    <insert id="insert" parameterType="com.library.entity.Image" >
+        INSERT INTO
+            images(url, name,owner_id)
+        VALUES (#{url}, #{name}, #{ownerId})
+    </insert>
+
+</mapper>

@@ -1,0 +1,27 @@
+{
+  "extends": "./.quasar/tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "strict": false,
+
+    "jsx": "preserve",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+
+    "types": [
+      "node",          // ✅ 关键：解决 node:url
+      "quasar"
+    ]
+  },
+
+  "include": [
+    "src/**/*",
+    "quasar.config.ts",   // ✅ 关键：让 TS 认识它
+    "env.d.ts"
+  ]
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.library.mapper.UserMapper">
+
+    <update id="incrementLowScores">
+        UPDATE users SET score = score + 1 WHERE score &gt; 80
+    </update>
+
+    <insert id="insert" parameterType="com.library.entity.User">
+        INSERT INTO users (uuid, email, nickname, password, score, avatar, role, create_time, modify_time,
+                           late_times,absence_times,attend_times,reservation_times)
+        VALUES (#{uuid}, #{email}, #{nickName}, #{password}, #{score}, #{avatar}, #{role}, #{createTime}, #{modifyTime},
+                #{lateTimes}, #{absenceTimes}, #{attendTimes}, #{reservationTimes})
+    </insert>
+
+    <update id="update" parameterType="com.library.entity.User">
+        UPDATE users
+        SET email = #{email},
+            nickname = #{nickName},
+            avatar = #{avatar},
+            password = #{password},
+            role = #{role},
+            score = #{score},
+            modify_time = #{modifyTime}
+        WHERE uuid = #{uuid}
+    </update>
+
+    <select id="selectByEmail" resultType="com.library.entity.User">
+        SELECT * FROM users WHERE email = #{email}
+    </select>
+
+    <select id="selectByNickname" resultType="com.library.entity.User">
+        SELECT * FROM users WHERE nickname = #{nickname}
+    </select>
+
+    <select id="selectByUuid" resultType="com.library.entity.User">
+        SELECT * FROM users WHERE uuid = #{uuid}
+    </select>
+    <select id="getUserByUuid" resultType="com.library.entity.User">
+        SELECT * FROM users WHERE uuid = #{uuid}
+    </select>
+
+    <select id="selectByUuids" resultType="com.library.entity.User">
+        SELECT * FROM users WHERE uuid IN
+        <foreach collection="uuids" item="uuid" open="(" separator="," close=")">
+            #{uuid}
+        </foreach>
+    </select>
+
+    <select id="selectAll" resultType="com.library.entity.User">
+        SELECT * FROM users ORDER BY create_time DESC
+    </select>
+
+    <delete id="deleteByUuid">
+        DELETE FROM users WHERE uuid = #{uuid}
+    </delete>
+
+    <update id="updateScoreAndAbsenceTimes">
+        UPDATE users
+        SET score = GREATEST(0, score + #{scoreChange}),
+            absence_times = absence_times + 1,
+            modify_time = NOW()
+        WHERE uuid = #{uuid}
+    </update>
+
+</mapper>

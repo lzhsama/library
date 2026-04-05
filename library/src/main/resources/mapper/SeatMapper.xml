@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.library.mapper.SeatMapper">
+
+    <insert id="insert" parameterType="com.library.entity.Seat" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO seats (code, description, study_room_id)
+        VALUES (#{code}, #{description}, #{studyRoomId})
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM seats WHERE id = #{seatId}
+    </delete>
+
+    <select id="selectById" resultType="com.library.entity.Seat">
+        SELECT * FROM seats WHERE id = #{seatId}
+    </select>
+
+    <select id="selectAll" resultType="com.library.entity.Seat">
+        SELECT * FROM seats
+    </select>
+
+    <select id="selectByRoomId" resultType="com.library.entity.Seat">
+        SELECT * FROM seats WHERE study_room_id = #{roomId}
+    </select>
+
+    <select id="selectByRoomIds" resultType="com.library.entity.Seat">
+        SELECT * FROM seats
+        WHERE study_room_id IN
+        <foreach collection="roomIds" item="roomId" open="(" separator="," close=")">
+            #{roomId}
+        </foreach>
+    </select>
+
+</mapper>
+
